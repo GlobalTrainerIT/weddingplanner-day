@@ -515,8 +515,14 @@ export default function App() {
     window.location.href = '/login';
   };
 
+  // "/" shows the app (or its spinner) once a session exists or is loading;
+  // only logged-out visitors get the landing page there.
+  const homeShowsApp =
+    landingRoute === 'home' &&
+    ['app', 'onboarding', 'weak-password', 'loading', 'verifying-upgrade'].includes(appState);
+
   // Landing pages (no login required)
-  if (landingRoute) {
+  if (landingRoute && !homeShowsApp) {
     const props = { onGetStarted: handleGetStarted, onLogin: handleLogin };
     const landingEl = (() => {
 
@@ -540,15 +546,7 @@ export default function App() {
       );
     }
 
-    if (landingRoute === 'home') {
-      // Authenticated app states fall through to the render logic below.
-      // Only genuinely logged-out states (auth, or null session) show the landing page.
-      if (appState === 'app' || appState === 'onboarding' || appState === 'weak-password') {
-        /* fall through to the render logic below */
-      } else if (appState === 'loading' || appState === 'verifying-upgrade') {
-        /* show spinner below */
-      } else return <><Seo pathname="/" /><HomePage {...props} /></>;
-    }
+    if (landingRoute === 'home') return <><Seo pathname="/" /><HomePage {...props} /></>;
     if (landingRoute === 'login') return <><Seo pathname="/login" /><AuthPage onAuth={() => { window.location.href = '/'; }} /></>;
     if (landingRoute === 'signup') return <><Seo pathname="/signup" /><SignupPage onAuth={() => { window.location.href = '/'; }} /></>;
     if (landingRoute === 'features/budget-tracker') return <><Seo pathname="/features/budget-tracker" /><BudgetTrackerPage {...props} /></>;
