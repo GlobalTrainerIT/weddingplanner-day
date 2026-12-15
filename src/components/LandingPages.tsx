@@ -160,7 +160,7 @@ const MODULES = [
   {
     icon: <MapPin size={22} className="text-[#8a6d3b]" />,
     title: 'Seating Chart',
-    desc: 'Create named tables with capacity limits. Assign confirmed guests with a click, and see exactly which seats are filled or empty — so you can send the final chart to your venue.',
+    desc: 'Create named tables with capacity limits. Assign confirmed guests with a click, and see exactly which seats are filled or empty — so you can send the final chart to your venue. Included with Pro.',
     img: 'https://images.pexels.com/photos/2306281/pexels-photo-2306281.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop',
     alt: 'Elegantly arranged wedding reception seating with round tables, floral centrepieces, and candlelight',
     thumb: 'seating',
@@ -226,7 +226,11 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Is my data private?',
-    a: 'Absolutely. Your wedding data is protected by row-level security — you can only ever see your own wedding. We do not sell your data or use it for advertising. See our Privacy Policy for full details.',
+    a: 'Yes. Your wedding data is protected by row-level security, so only you and the partner you invite can see your wedding. See our Privacy Policy for full details.',
+  },
+  {
+    q: 'Will I get flooded with vendor calls and emails?',
+    a: 'No. Vow is a planner, not a vendor marketplace. Signing up does not send your name, date, or phone number out to vendors, so there are no surprise sales calls. You add the vendors you choose and keep their quotes, deposits, and contracts in one place.',
   },
   {
     q: 'Does Vow work on my phone?',
@@ -234,7 +238,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Can guests RSVP online?',
-    a: 'Online guest RSVP is coming soon. Currently you collect RSVPs manually in the Guest List and update statuses yourself. The RSVP link feature — where guests open a link, find their name, and RSVP directly — is on the roadmap.',
+    a: 'Yes, on every plan. Turn on your RSVP page from the Guest List and share the link or QR code. Guests find their name, answer for their whole household, pick meals, and note dietary needs, and their answers land straight in your guest list.',
   },
 ];
 
