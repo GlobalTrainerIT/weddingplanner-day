@@ -1,153 +1,16 @@
 import { ArrowRight, ArrowLeft, Share2, Calendar, Heart } from 'lucide-react';
+import type { BlogContent } from '../lib/blogTypes';
+import { BLOG_CONTENT_BATCH0 } from '../lib/blogContentBatch0';
 import { BLOG_CONTENT_BATCH1 } from '../lib/blogContentBatch1';
 import { BLOG_CONTENT_BATCH2 } from '../lib/blogContentBatch2';
 import { BLOG_CONTENT_BATCH3 } from '../lib/blogContentBatch3';
 import BlogEmailCapture from './BlogEmailCapture';
 import { PUBLISHED_BLOG_POSTS } from '../lib/blogIndex';
 
-export interface BlogContent {
-  slug: string;
-  title: string;
-  date: string;
-  dateISO: string;
-  cat: string;
-  excerpt: string;
-  image: string;
-  readTime: string;
-  sections: { heading: string; body: string }[];
-  featureLink: { label: string; href: string };
-  toolLink: { label: string; href: string };
-  relatedSlugs: string[];
-}
+export type { BlogContent };
 
 export const BLOG_CONTENT: Record<string, BlogContent> = {
-  'wedding-planning-timeline': {
-    slug: 'wedding-planning-timeline',
-    title: 'The Complete Wedding Planning Timeline',
-    date: 'Jan 15, 2026',
-    dateISO: '2026-01-15',
-    cat: 'Planning',
-    excerpt: 'Your complete month-by-month wedding planning timeline from 18 months out to your wedding day — every task organized so you never miss a step.',
-    image: 'https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    readTime: '8 min read',
-    sections: [],
-    featureLink: { label: 'Explore the Checklist', href: '/features/checklist' },
-    toolLink: { label: 'Free Checklist Tool', href: '/tools/wedding-checklist' },
-    relatedSlugs: ['wedding-budget-tips', 'vendor-tips', 'wedding-day-timeline'],
-  },
-  'wedding-budget-tips': {
-    slug: 'wedding-budget-tips',
-    title: '10 Ways to Stretch Your Wedding Budget',
-    date: 'Jan 22, 2026',
-    dateISO: '2026-01-22',
-    cat: 'Budget',
-    excerpt: 'Smart strategies to save money without sacrificing the wedding of your dreams.',
-    image: 'https://images.pexels.com/photos/669619/pexels-photo-669619.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    readTime: '6 min read',
-    sections: [
-      { heading: 'Prioritize what matters most', body: 'Before you spend a dollar, sit down with your partner and rank your top three priorities. Is it the venue? The photography? The food? Allocate more of your budget to those areas and cut back on the rest. Most couples try to do everything well and end up overspending — focusing on a few key areas gives you a better result for less.' },
-      { heading: 'Choose an off-peak date', body: 'Saturday nights in June and October are the most expensive times to get married. Consider a Friday or Sunday wedding, or a Saturday in January or March. Venues often offer 10-20% discounts for off-peak dates, and vendors may negotiate lower rates too.' },
-      { heading: 'Trim the guest list', body: 'Every guest adds cost — catering, rentals, bar, invitations, and favors. Cutting from 150 to 100 guests can save $5,000 or more. Be ruthless: if you wouldn\'t take them to dinner, they probably don\'t need to be at your wedding.' },
-      { heading: 'Go seasonal with flowers', body: 'Ask your florist for in-season blooms rather than specific varieties. Peonies in December cost a fortune; in May they\'re abundant and affordable. Seasonal flowers are fresher, more sustainable, and dramatically cheaper.' },
-      { heading: 'Rethink the bar', body: 'A full open bar is one of the biggest wedding expenses. Consider beer and wine only, or a signature cocktail plus beer and wine. Most guests won\'t notice the difference, and you\'ll save $1,500-$3,000.' },
-      { heading: 'Use digital invitations', body: 'Digital save-the-dates and invitations save on paper, printing, and postage. Sites like Paperless Post offer beautiful designs for a fraction of the cost. For guests who prefer paper, send physical invites only to older family members.' },
-      { heading: 'Book a bundled venue', body: 'Venues that include tables, chairs, linens, and sometimes catering can save you thousands in rentals. All-inclusive venues simplify logistics and often cost less than booking each piece separately.' },
-      { heading: 'Rent, don\'t buy, decor', body: 'Buying decor outright is expensive and you\'ll never use it again. Rent centerpieces, backdrops, and lighting from your florist or a rental company. Many venues also have decor you can use at no extra cost.' },
-      { heading: 'Skip the wedding cake', body: 'Traditional tiered wedding cakes cost $300-$800. Consider a dessert table, donut wall, or sheet cake instead. A small cutting cake for photos plus a dessert bar gives guests more options for less.' },
-      { heading: 'Track everything in one place', body: 'The biggest budget killer is losing track of deposits and balances. Use a budget tracker from day one so you always know exactly what you\'ve spent and what\'s still owed. Vow\'s budget tracker does this for free.' },
-    ],
-    featureLink: { label: 'Explore the Budget Tracker', href: '/features/budget-tracker' },
-    toolLink: { label: 'Try the Free Budget Calculator', href: '/tools/wedding-budget-calculator' },
-    relatedSlugs: ['vendor-tips', 'wedding-planning-timeline', 'guest-list-etiquette'],
-  },
-  'guest-list-etiquette': {
-    slug: 'guest-list-etiquette',
-    title: 'Guest List Etiquette: Who to Invite and How to Handle the Hard Cases',
-    date: 'Feb 3, 2026',
-    dateISO: '2026-02-03',
-    cat: 'Guests',
-    excerpt: 'Navigating the tricky politics of plus-ones, distant relatives, and coworkers.',
-    image: 'https://images.pexels.com/photos/3014856/pexels-photo-3014856.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    readTime: '5 min read',
-    sections: [
-      { heading: 'Start with your budget', body: 'Your guest list size is ultimately a financial decision. Before you start naming names, determine how many guests your budget can accommodate. A good rule: divide your catering and bar budget by your per-head cost. That number is your guest list target.' },
-      { heading: 'The plus-one rules', body: 'Married, engaged, and long-term partners should always be invited. For casual relationships, it\'s acceptable to invite single friends without a plus-one. The key is consistency: if you invite one single friend with a plus-one, invite them all — or none.' },
-      { heading: 'Coworkers: invite or not?', body: 'You\'re not obligated to invite coworkers. If you socialize outside of work, invite them. If you only see them at the office, a polite "we\'re keeping it small" is a perfectly acceptable response. Avoid discussing the wedding at work to minimize awkwardness.' },
-      { heading: 'Handling family pressure', body: 'Parents may want to invite their friends, especially if they\'re contributing financially. If they\'re paying, give them a set number of invitations (e.g., 10 seats). If you\'re paying, you have final say. Be firm but kind: "We love Aunt Carol but we\'re limited to immediate family."' },
-      { heading: 'Kids or no kids?', body: 'An adults-only wedding is perfectly acceptable. State it clearly on your invitation and wedding website: "We love your little ones, but this is an adults-only celebration." Arrange a kids\' room with a sitter if many guests are traveling with children.' },
-      { heading: 'B-list strategy', body: 'Create an A-list (must-invites) and a B-list (would-love-to-invites). Send A-list invitations early. As regrets come in, send B-list invitations. Never tell anyone they\'re on the B-list, and make sure B-list invitations go out at least 6 weeks before the wedding.' },
-      { heading: 'Track RSVPs properly', body: 'A spreadsheet or app is essential for tracking RSVPs, meal choices, dietary restrictions, and plus-one details. Vow\'s guest list manager handles all of this for free — and you can export it to share with your caterer.' },
-    ],
-    featureLink: { label: 'Explore the Guest List Manager', href: '/features/guest-list' },
-    toolLink: { label: 'Free Wedding Budget Calculator', href: '/tools/wedding-budget-calculator' },
-    relatedSlugs: ['wedding-planning-timeline', 'wedding-budget-tips', 'wedding-day-timeline'],
-  },
-  'vendor-tips': {
-    slug: 'vendor-tips',
-    title: 'How to Interview and Book Wedding Vendors',
-    date: 'Feb 18, 2026',
-    dateISO: '2026-02-18',
-    cat: 'Vendors',
-    excerpt: 'The questions you must ask before signing any vendor contract.',
-    image: 'https://images.pexels.com/photos/1045541/pexels-photo-1045541.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    readTime: '7 min read',
-    sections: [
-      { heading: 'Start with referrals and reviews', body: 'Ask recently married friends, your venue coordinator, and local wedding groups on Facebook for recommendations. Cross-reference with reviews on WeddingWire and The Knot. Look for vendors with consistent positive reviews over time, not just a few glowing ones.' },
-      { heading: 'Photographer questions', body: 'Ask: How many weddings have you shot? Can I see a full gallery from a recent wedding? What\'s your backup plan if you\'re sick? Do you bring a second shooter? What\'s the turnaround time for photos? Who owns the copyright?' },
-      { heading: 'Caterer questions', body: 'Ask: Are you licensed and insured? Can you accommodate dietary restrictions? What\'s included in the per-head price (staff, rentals, linens)? Do you do tastings? What\'s your overtime policy? How many events do you handle on the same day?' },
-      { heading: 'Florist questions', body: 'Ask: What flowers will be in season for my wedding? Can you work within my budget? Do you handle delivery and setup? Can I see photos of your work? What happens to the arrangements after the ceremony — can they be moved to the reception?' },
-      { heading: 'DJ/band questions', body: 'Ask: Have you worked at my venue before? Can I see your setlist? Do you take requests? What\'s your backup plan if you can\'t make it? Do you provide MC services? What\'s your policy on do-not-play songs?' },
-      { heading: 'Always get it in writing', body: 'Never book a vendor without a signed contract. It should include the service date, exact deliverables, payment schedule, cancellation policy, and what happens if either party needs to reschedule. If a vendor won\'t provide a contract, walk away.' },
-      { heading: 'Track vendor details in one place', body: 'Keep all your vendor contacts, quotes, deposits, and contract status in a single vendor manager. Vow\'s vendor manager links directly to your budget items so costs stay in sync automatically.' },
-    ],
-    featureLink: { label: 'Explore the Vendor Manager', href: '/' },
-    toolLink: { label: 'Free Wedding Checklist', href: '/tools/wedding-checklist' },
-    relatedSlugs: ['wedding-planning-timeline', 'wedding-budget-tips', 'wedding-day-timeline'],
-  },
-  'wedding-day-timeline': {
-    slug: 'wedding-day-timeline',
-    title: 'Building the Perfect Wedding Day Timeline',
-    date: 'Mar 5, 2026',
-    dateISO: '2026-03-05',
-    cat: 'Planning',
-    excerpt: 'How to structure your day to minimize stress and maximize enjoyment.',
-    image: 'https://images.pexels.com/photos/1616113/pexels-photo-1616113.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    readTime: '6 min read',
-    sections: [
-      { heading: 'Work backwards from the reception end time', body: 'Your venue will tell you when the music has to stop — typically 11pm or midnight. Work backwards from there: 30 minutes for last dance and send-off, 60 minutes for dancing, 30 minutes for cake cutting, 60 minutes for dinner, 30 minutes for toasts, 30 minutes for first dances, 30 minutes for entrance.' },
-      { heading: 'Build in buffer time', body: 'Everything takes longer than you think. Add 15-30 minutes of buffer between major transitions. If hair and makeup are scheduled for 11am, expect it to run until 11:30. Building in buffer means you\'re never rushing, and if things go smoothly you have a moment to breathe.' },
-      { heading: 'Getting ready (2-3 hours)', body: 'Schedule hair and makeup to finish 90 minutes before you need to leave for the ceremony. Build in time for getting dressed, photos of the dress and rings, and a first look with your partner if you\'re doing one. Don\'t forget to eat!' },
-      { heading: 'Ceremony (30-60 minutes)', body: 'A typical ceremony runs 30-45 minutes. Build in 15 minutes for guests to be seated before the start time, and 15 minutes after for congratulations and the recessional. If your ceremony and reception are at different venues, add travel time plus 30 minutes for guest transit.' },
-      { heading: 'Cocktail hour (60 minutes)', body: 'Use cocktail hour for your wedding party photos. This is when you\'ll take family photos, bridal party photos, and couple portraits. Give your photographer a shot list in advance so nothing is missed. Guests enjoy drinks and appetizers while you\'re posing.' },
-      { heading: 'Reception flow', body: 'Grand entrance, first dance (or save it for after dinner), toasts, dinner, cake cutting, parent dances, open dancing, bouquet toss, last dance, send-off. Not every tradition has to happen — pick the ones that matter to you and skip the rest.' },
-      { heading: 'Share the timeline with vendors', body: 'Your photographer, caterer, DJ, and venue all need a copy of the timeline. A shared day-of timeline ensures everyone is on the same page. Vow\'s day timeline builder lets you create and share a minute-by-minute schedule with your entire vendor team.' },
-    ],
-    featureLink: { label: 'Explore the Day Timeline Builder', href: '/' },
-    toolLink: { label: 'Free Wedding Checklist', href: '/tools/wedding-checklist' },
-    relatedSlugs: ['wedding-planning-timeline', 'vendor-tips', 'honeymoon-planning'],
-  },
-  'honeymoon-planning': {
-    slug: 'honeymoon-planning',
-    title: 'Honeymoon Planning 101',
-    date: 'Mar 20, 2026',
-    dateISO: '2026-03-20',
-    cat: 'Honeymoon',
-    excerpt: 'From destination selection to packing lists — plan your perfect post-wedding escape.',
-    image: 'https://images.pexels.com/photos/237272/pexels-photo-237272.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    readTime: '5 min read',
-    sections: [
-      { heading: 'Set a honeymoon budget', body: 'Decide your honeymoon budget early — ideally before you start planning the wedding. Many couples add honeymoon funds to their registry. A typical honeymoon costs $3,000-$8,000 depending on destination and duration. Be realistic about what you can afford after wedding expenses.' },
-      { heading: 'Choose your travel style', body: 'Beach resort? European city tour? Adventure safari? Road trip? Discuss with your partner what you both want from this trip. Some couples want to do nothing but lay on a beach; others want to explore. There\'s no wrong answer — just make sure you agree.' },
-      { heading: 'Book early for the best deals', body: 'Book flights 2-6 months in advance for the best prices. Resort packages often have early-bird discounts. If you\'re traveling internationally, make sure your passports are valid for at least 6 months beyond your return date.' },
-      { heading: 'Consider a mini-moon', body: 'If a big honeymoon isn\'t in the budget right after the wedding, consider a mini-moon — a 2-3 day getaway right after the wedding, followed by a bigger trip later in the year. This lets you decompress without financial stress and plan a better trip when you have more savings.' },
-      { heading: 'Pack smart', body: 'Make a packing list 2 weeks before departure. Roll clothes to save space. Pack a small first-aid kit with pain relievers, band-aids, and any prescription medications. Bring copies of your passport, travel insurance, and reservation confirmations.' },
-      { heading: 'Plan for jet lag', body: 'If crossing multiple time zones, start adjusting your sleep schedule a few days before departure. Stay hydrated on the plane. Plan a light first day — don\'t book a full excursion the morning you arrive. Give your body time to adjust.' },
-      { heading: 'Keep honeymoon details organized', body: 'Use a honeymoon planner to track destinations, travel dates, packing lists, and notes. Vow\'s honeymoon planner keeps everything alongside your wedding planning so you don\'t lose track of details.' },
-    ],
-    featureLink: { label: 'Explore the Honeymoon Planner', href: '/' },
-    toolLink: { label: 'Free Wedding Checklist', href: '/tools/wedding-checklist' },
-    relatedSlugs: ['wedding-planning-timeline', 'wedding-day-timeline', 'wedding-budget-tips'],
-  },
+  ...BLOG_CONTENT_BATCH0,
   ...BLOG_CONTENT_BATCH1,
   ...BLOG_CONTENT_BATCH2,
   ...BLOG_CONTENT_BATCH3,

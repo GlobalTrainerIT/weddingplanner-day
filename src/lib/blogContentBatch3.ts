@@ -1,4 +1,4 @@
-import type { BlogContent } from '../components/BlogPostPage';
+import type { BlogContent } from './blogTypes';
 
 export const BLOG_CONTENT_BATCH3: Record<string, BlogContent> = {
   'wedding-timeline-buffer-time': {
