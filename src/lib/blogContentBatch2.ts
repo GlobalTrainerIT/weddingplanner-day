@@ -1,4 +1,4 @@
-import type { BlogContent } from '../components/BlogPostPage';
+import type { BlogContent } from './blogTypes';
 
 export const BLOG_CONTENT_BATCH2: Record<string, BlogContent> = {
   'hidden-wedding-costs-forgotten': {

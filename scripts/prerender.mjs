@@ -2,6 +2,13 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { ROUTE_SEO, SITE_URL_EXPORT, DEFAULT_OG, faqJsonLd } from '../src/lib/seo.ts';
 import { BLOG_POST_DATES } from '../src/lib/blogPostDates.ts';
+import { BLOG_CONTENT_BATCH0 } from '../src/lib/blogContentBatch0.ts';
+import { BLOG_CONTENT_BATCH1 } from '../src/lib/blogContentBatch1.ts';
+import { BLOG_CONTENT_BATCH2 } from '../src/lib/blogContentBatch2.ts';
+import { BLOG_CONTENT_BATCH3 } from '../src/lib/blogContentBatch3.ts';
+import { PUBLISHED_BLOG_POSTS } from '../src/lib/blogIndex.ts';
+
+const BLOG = { ...BLOG_CONTENT_BATCH0, ...BLOG_CONTENT_BATCH1, ...BLOG_CONTENT_BATCH2, ...BLOG_CONTENT_BATCH3 };
 
 const GA_ID = process.env.VITE_GA_MEASUREMENT_ID;
 const GSC_TOKEN = process.env.VITE_GOOGLE_SITE_VERIFICATION;
@@ -86,6 +93,90 @@ function injectTags(html, seo, pathname) {
   return out;
 }
 
+
+// ---- Per-page crawler content -------------------------------------------
+// index.html ships the home page's text inside <noscript> for crawlers that
+// don't run JavaScript (Bing, AI search bots, link previews). Without this
+// step every page carried the HOME text, so the blog articles were invisible
+// to them. Each page now gets its own text: full articles for blog posts, the
+// post list for /blog, and the page summary plus internal links elsewhere.
+const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const pageName = (title) => title.split(/ \| | — /)[0];
+
+function paragraphs(body) {
+  // Article bodies are trusted first-party copy that may contain <a>/<strong>.
+  return body
+    .split(/\n\n+/)
+    .map((block) => {
+      const lines = block.split('\n');
+      if (lines.every((l) => /^\d+\.\s/.test(l))) {
+        return `<ol>${lines.map((l) => `<li>${l.replace(/^\d+\.\s/, '')}</li>`).join('')}</ol>`;
+      }
+      if (lines.every((l) => /^[-•]\s/.test(l))) {
+        return `<ul>${lines.map((l) => `<li>${l.replace(/^[-•]\s/, '')}</li>`).join('')}</ul>`;
+      }
+      return `<p>${lines.join('<br>')}</p>`;
+    })
+    .join('\n');
+}
+
+const publishedPosts = PUBLISHED_BLOG_POSTS.filter((p) => p.dateISO <= TODAY);
+const recentLinks = publishedPosts
+  .slice(-8)
+  .reverse()
+  .map((p) => `<li><a href="/blog/${p.slug}">${escHtml(p.title)}</a></li>`)
+  .join('');
+const toolLinks = Object.entries(ROUTE_SEO)
+  .filter(([path]) => path.startsWith('/tools/') || path.startsWith('/features/'))
+  .map(([path, seo]) => `<li><a href="${path}">${escHtml(pageName(seo.title))}</a></li>`)
+  .join('');
+const footerLinks =
+  '<p><a href="/">Vow wedding planner</a> · <a href="/blog">Wedding planning blog</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></p>';
+
+function crawlerBody(pathname, seo) {
+  if (pathname.startsWith('/blog/')) {
+    const post = BLOG[pathname.slice(6)];
+    if (post) {
+      const related = (post.relatedSlugs || [])
+        .filter((slug) => BLOG[slug])
+        .map((slug) => `<li><a href="/blog/${slug}">${escHtml(BLOG[slug].title)}</a></li>`)
+        .join('');
+      return `<article>
+        <h1>${escHtml(post.title)}</h1>
+        <p><time datetime="${post.dateISO}">${escHtml(post.date)}</time> · ${escHtml(post.cat)} · ${escHtml(post.readTime)}</p>
+        <p>${escHtml(post.excerpt)}</p>
+        ${post.sections.map((s) => `<h2>${escHtml(s.heading)}</h2>\n${paragraphs(s.body)}`).join('\n')}
+        <p><a href="${post.toolLink.href}">${escHtml(post.toolLink.label)}</a> · <a href="${post.featureLink.href}">${escHtml(post.featureLink.label)}</a></p>
+        ${related ? `<h2>Related articles</h2><ul>${related}</ul>` : ''}
+      </article>
+      ${footerLinks}`;
+    }
+  }
+  if (pathname === '/blog') {
+    return `<h1>Wedding Planning Blog</h1>
+      <p>${escHtml(seo.description)}</p>
+      <ul>${publishedPosts
+        .slice()
+        .reverse()
+        .map((p) => `<li><a href="/blog/${p.slug}">${escHtml(p.title)}</a> (${escHtml(p.date)}, ${escHtml(p.cat)})</li>`)
+        .join('')}</ul>
+      ${footerLinks}`;
+  }
+  return `<h1>${escHtml(pageName(seo.title))}</h1>
+    <p>${escHtml(seo.description)}</p>
+    <h2>Free wedding planning tools</h2><ul>${toolLinks}</ul>
+    <h2>Latest from the blog</h2><ul>${recentLinks}</ul>
+    ${footerLinks}`;
+}
+
+function injectBody(html, pathname, seo) {
+  if (pathname === '/') return html; // index.html already carries the home text
+  return html.replace(
+    /(<div class="seo-landing">)[\s\S]*?(<\/div>\s*<\/noscript>)/,
+    (_, open, close) => `${open}\n${crawlerBody(pathname, seo)}\n      ${close}`
+  );
+}
+
 // Generate prerendered HTML for each route
 for (const [pathname, seo] of Object.entries(ROUTE_SEO)) {
   if (seo.excludeFromSitemap && pathname !== '/login' && pathname !== '/signup') continue;
@@ -107,7 +198,7 @@ for (const [pathname, seo] of Object.entries(ROUTE_SEO)) {
       ? join(distDir, 'index.html')
       : join(distDir, `${pathname.slice(1)}.html`);
 
-  const html = injectTags(template, seo, pathname);
+  const html = injectBody(injectTags(template, seo, pathname), pathname, seo);
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, html);
   console.log(`  prerendered: ${pathname}`);
